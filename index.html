@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script>
+(function() {
+    // Disable right-click
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable copy
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        if (e.clipboardData) {
+            e.clipboardData.setData('text/plain', 'Copying is disabled');
+        }
+    });
+
+    // Disable cut
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable drag
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Block Ctrl+C, Ctrl+X, Ctrl+U, Ctrl+S, Ctrl+P
+        if (e.ctrlKey && ['c', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        // Block F12 and Ctrl+Shift+I / J / C
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSLC 2027 English: Language Elements Question Bank</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--line:#cfd6de;--a:#0b6e69;--on:#fff;--ok:#187a35;--no:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#11161b;--card:#1a2128;--ink:#e7ecf1;--line:#35414d;--a:#5cc8c0;--on:#08201f;--ok:#6fd28b;--no:#ff9a92;color-scheme:dark}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,#intro{max-width:760px;margin:14px auto}[hidden]{display:none}#open{font-size:1.1rem;padding:12px 22px}h1{font-size:1.4rem;color:var(--a)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+h2{font-size:1rem;margin:0 0 6px;color:var(--a)}pre{white-space:pre-wrap;font:inherit;margin:8px 0}
+select,input,button{font:inherit;padding:7px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--a);color:var(--on);border:0;cursor:pointer;margin:6px 6px 0 0}
+.row{margin:8px 0}.row input{width:100%;box-sizing:border-box}.fb{font-size:.92rem}.y{color:var(--ok)}.n{color:var(--no)}
+.banner{background:linear-gradient(135deg,#0b6e69,#1d3f8f);color:#fff;text-align:center;padding:32px 16px;border-radius:8px}.banner h1{color:#fff;font-size:clamp(1.6rem,6vw,2.4rem);margin:8px 0}.banner p{margin:0}.banner small{letter-spacing:.12em;font-weight:700;color:#ffe08a}
+</style></head><body><section id="intro" class="card">
+<div class="banner"><small>KERALA SSLC 2026-27</small><h1>English Question Bank</h1><p>Language Elements · Units 1 to 5</p></div>
+<p id="count"></p>
+<p><b>Includes:</b> <span id="types"></span></p>
+<ol><li>Choose a unit and a question type.</li><li>Type your answers.</li><li>Press Check, or compare with the model answer.</li></ol>
+<p>Your answers and score are cleared if you close or reload the page.</p>
+<button id="open">Open Question Bank</button>
+</section>
+<main hidden><button id="back">← Introduction</button>
+<h1>SSLC 2027 English: Language Elements</h1>
+<select id="u" aria-label="Unit"></select> <select id="t" aria-label="Type"></select>
+<p id="score"></p><div id="list"></div>
+</main>
+<script>
+// [unit, type, instruction, text, "answers split by |" (use ~ for alternatives), open?]
+const Q=[
+[1,"Phrasal Verbs","Complete the chat. (put up with, take off, look after, come across)","Ravi: I just (a) an old man with wings at Pelayo’s place.\nMeera: What?! An angel??\nRavi: Maybe! They’ve been (b) him for days. And guess what? He just (c) into the sky.","came across|looking after|took off"],
+[1,"Phrasal Verbs","Complete the e-mail. (make up one’s mind, turn up, come across, call up, give up, set up)","While on patrol, I (a) a man hiding in an attic. When I asked him to play, he (b) a stunning melody. I had to (c) quickly. I couldn’t just (d) on him. I decided to (e) a safer hiding place for him. Every time I (f) the courage to visit him, I feel hope.","came across|turned up|make up my mind|give up|set up|call up"],
+[1,"Grammar","Fill in using the structure in brackets.","(a) You saw the wings, ___? (question tag)\n(b) ___ did he land in our yard? (wh-word)\n(c) ___ he understand what we say? (yes/no question)\n(d) If we leave him alone, he ___ lonely. (be)\n(e) We ___ call someone to help. (had better)","didn’t you|why~how~when|does~can~will|will be|had better"],
+[1,"Conversation","Complete the conversation.","Pelayo: (a)?\nElisenda: It flew away.\nPelayo: (b)?\nElisenda: Yes, I saw him flying.\nPelayo: If you had called me, (c).\nPelayo: You had better (d).\nPelayo: You seemed relieved, (e)?","Where is the angel|Did you see it fly|I would have seen it too|inform our neighbours|didn’t you",1],
+[1,"Cloze","Use: of, the, with, into, at","They went out (a) the courtyard (b) the first light (c) dawn and found (d) whole neighbourhood having fun (e) the angel.","into|at|of|the|with"],
+[1,"Cloze","Use: into, the, to, in, by","There arrived (a) the town a travelling show. A woman had been changed (b) a spider (c) a burst of thunder. The fee was less than (d) fee to see the angel. People flocked (e) see her.","in|into|by|the|to"],
+[1,"Cloze","Use: for, on, a, of, and","I placed my fingers (a) the keyboard. I hadn’t practised (b) two and a half years; my fingers were stiff (c) covered with (d) thick layer (e) dirt.","on|for|and|a|of"],
+[1,"Reported Speech","Report each conversation.","(a) Neighbour: Where did you find the old man?\nElisenda: He was lying face down in the mud.\n(b) Elisenda: Shall we charge five cents?\nPelayo: It is a good idea.\n(c) Officer: Shall I take you out of the city?\nSzpilman: I can’t leave this place.","The neighbour asked Elisenda where she had found the old man. Elisenda replied that he had been lying face down in the mud.|Elisenda asked Pelayo if they should charge five cents. Pelayo replied that it was a good idea.|The officer asked Szpilman if he should take him out of the city. Szpilman replied that he couldn’t leave that place.",1],
+[1,"Noun & Verb Phrase","Write: subject noun phrase / verb phrase.","(a) She was putting compresses on their sick child.\n(b) Radio loudspeakers set up somewhere nearby were broadcasting announcements in Polish.","She / was putting compresses on their sick child|Radio loudspeakers set up somewhere nearby / were broadcasting announcements in Polish",1],
+[2,"Editing","Correct the word before each letter.","When I was born without eyes, society see (a) me as an (b) burden. My parents me on showered (c) love. They felt they was (d) the richest couple, and I consider ourself (e) the luckiest.","saw|a|showered on me|were|myself"],
+[2,"Editing","Correct the word before each letter.","Education empower (a) us. We don’t needed (b) to beg for a job. Create jobs for yourself (c) and others. Convert all (d) problem into an opportunity. Became (e) solution providers.","empowers|need|yourselves|every|Become"],
+[2,"Phrasal Verbs","(give up, take up, drop out, pass away, look after)","My father was a weaver. I (a) of school at 14 when he (b). My mother had to (c) the family. I had to (d) my studies and (e) a job.","dropped out|passed away|look after|give up|take up"],
+[2,"Phrasal Verbs","(go on, take aback, come down, put up with, give up, set up)","Gowri might (a) with infections if she (b) using dirty rags. Bablu was (c) by the price of a pack. His family advised him to (d) his experiments.","come down|went on|taken aback|give up"],
+[2,"Cloze","Use: in, with, where, into, a, for","I returned to India, (a) I gave up opportunities (b) corporate America to build (c) strong support system (d) the disabled. We established Bollant (e) my partner to reintegrate disabled people (f) society.","where|in|a|for|with|into"],
+[2,"Cloze","Use: when, of, for, whose, to, in","All kinds (a) rumours spread. Unable (b) bear the humiliation, his wife left. She would return only (c) he gave up. He had lost everything, all (d) pursuit of the project. Bablu was a welder (e) life had been ripped apart, over a gift (f) the poor women of India.","of|to|when|in|whose|for"],
+[2,"Conversation","Complete the conversation.","Friend: You look worried.\nSrikanth: (a).\nFriend: Why don’t you like your school?\nSrikanth: I have no friends.\nFriend: You feel lonely, (b)?\nFriend: You had better (c).\nSrikanth: The more I think of my condition, the more (d).\nFriend: If you tell your father, (e).","I don’t like my school|don’t you|change to a new school|sad I feel|he will help you",1],
+[2,"Reported Speech","Report each conversation.","(a) Father: My son wants to study science in your school.\nPrincipal: I am sorry. We cannot allow your son to study science here.\n(b) Mother: Stop your experiment. It has disgraced the family.\nBablu: I will not.\n(c) Bablu: Please do not go to your home.\nWife: I will return only when you give up your madness.","The father said that his son wanted to study science in their school. The Principal apologised and said that they could not allow his son to study science there.|Bablu’s mother asked him to stop his experiment, adding that it had disgraced the family. Bablu replied that he would not.|Bablu requested his wife not to go to her home. She replied that she would return only when he gave up his madness.",1],
+[2,"Linkers","Combine using the linker.","(a) I see a sunset. I feel at peace. (Whenever)\n(b) They finished their homework. They went to play. (After)\n(c) You come out of the attic. The soldiers will notice you. (If)\n(d) The bell rang. Rahul ran to the door. (As soon as)\n(e) She studied hard. She passed. (Because)","Whenever I see a sunset, I feel at peace.|After they finished their homework, they went to play.|If you come out of the attic, the soldiers will notice you.|As soon as the bell rang, Rahul ran to the door.|Because she studied hard, she passed.",1],
+[2,"Noun & Verb Phrase","Write: noun phrase / verb phrase.","Bablu was startled at the exorbitant price.","Bablu / was startled at the exorbitant price",1],
+[3,"Phrasal Verbs","(take away, break up, call for, make out, call on)","War started to (a) their only son. They were ready to (b) their home. They thought he wouldn’t be (c) for six months, but now they could (d) that he was due to leave. They were going to (e) him.","take away|break up|called for~called up|make out|call on"],
+[3,"Phrasal Verbs","(go on, take aback, make out, give in, put across)","Hauchecorne was (a) when the Mayor (b) the news. He was not ready to (c) and (d) explaining. Soon he (e) that Malandain was behind the accusations.","taken aback|put across|give in|went on|made out"],
+[3,"Phrasal Verbs","(mix up with, put back, call at, get over, call out)","He decided to (a) the tavern. Since the pocketbook was (b), he hoped to (c) the accusations. A horse dealer (d) to him that he was (e) it.","call at|put back|get over|called out|mixed up with"],
+[3,"Conversation","Complete the conversation.","P1: If the war had not broken out, our sons (a).\nP2: But they are not. We had better (b).\nP1: (c)?\nP2: Because others do not feel our pain.\nP1: Fathers find no comfort, (d)?\nP1: Would you mind (e)?","would have been safe at home|accept this truth|Why must parents like us suffer silently|do they|telling me how you stay calm",1],
+[3,"Cloze","Use: from, to, of, with, that","He felt it his duty (a) explain (b) the poor woman was to be pitied. War was taking away (c) her their only son, a boy (d) twenty.","to|that|from|of"],
+[3,"Cloze","Use: at, toward, a, of, on","Hauchecorne arrived (a) Goderville and was walking (b) the square. He saw (c) little piece (d) string (e) the ground.","at|toward|a|of|on"],
+[3,"Editing","Correct the word before each letter.","A brilliant crafted (a) story that explore (b) the destruction (c) power of suspicion and the fragelity (d) of reputation with (e) a small-town setting. It shows how war can stripped (f) people of dignity.","brilliantly|explores|destructive|fragility|in|strip"],
+[3,"Reported Speech","Report each conversation.","(a) Officer: Is Mr Hauchecorne here?\nHauchecorne: Here I am.\n(b) Passenger: When did you get the information from your son?\nOld man: We received the wire yesterday.\n(c) Passenger: I have two sons at the war front.\nHusband: What difference can it make?","The officer asked if Mr Hauchecorne was there. Hauchecorne replied that he was there.|The passenger asked the old man when he had got the information from his son. He replied that they had received the wire the previous day.|The passenger said that he had two sons at the war front. The husband asked what difference it could make.",1],
+[4,"Phrasal Verbs","(set out, belong to, go for, take aback)","Dushyanta (a) on his chariot. He saw a deer that (b) the hermitage. The king was (c) by its beauty and (d) it.","set out|belonged to|taken aback|went for"],
+[4,"Phrasal Verbs","Replace the bracketed words. (turn up, come across, come along)","Salim Ali [reached] (a) Parambikulam at dusk. He [found] (b) a group of Kadars and a European, who agreed to [accompany] (c) him.","turned up|came across|come along"],
+[4,"Editing","Correct the word before each letter.","The deer has lead (a) us a long chase. His neck beautiful (b) bends and looked (c) backward, pursuing my (d) chariot. Fear shrunks (e) his body. We reach (f) Parambikulam as it was get (g) dark, and met a European that (h) was an anthropologist.","led|beautifully|looks|chariot|shrinks|reached|getting|who"],
+[4,"Conversation","Complete the conversation.","Salim Ali: Would you mind (a)?\nBaron: I am an anthropologist from Austria.\nSalim Ali: (b)?\nBaron: I am studying the Kadar adivasis.\nSalim Ali: You said ornithology was your second love, (c)?\nSalim Ali: (d)?\nBaron: Yes, I will accompany you. The more I think of it, (e).","introducing yourself|What are you doing here|didn’t you|Will you accompany me tomorrow|the more excited I am",1],
+[4,"Cloze","Use: to, the, a, on, over, and","We are (a) our way (b) gather firewood. On (c) bank of Malini is the hermitage, (d) which Shakuntala presides. Enter (e) receive (f) welcome.","on|to|the|over|and|a"],
+[4,"Cloze","Use: for, than, that, a, to, about","It seems (a) Father Kanva cares more (b) the trees (c) he does (d) you. You are as delicate as (e) jasmine blossom, yet he tells you (f) fill the trenches (g) the trees.","that|for|than|for|a|to|about"],
+[4,"Cloze","Use: of, as, to, with, by, and","He spun round (a) the agility (b) a cat (c) sprinted, looking neither right nor left. He outdistanced me (d) a hundred yards and it looked (e) if he would never stop.","with|of|and|by|as"],
+[4,"Vocabulary","Choose: stamp/stalk, spring/sprint, stride/strike, flee/free","The tiger (a) when it saw a deer. The deer began to (b) to safety. The tiger continued to (c) towards it. The deer had to (d) the scene.","stalked|sprint|stride|flee"],
+[4,"Vocabulary","Use: tender, bewitching, pretty, ripening","The (a) pair of mango tree and jasmine vine, the (b) shoots, the jasmine’s (c) youth and the mango tree’s (d) fruits.","bewitching|tender|pretty|ripening"],
+[4,"Reported Speech","Report each conversation.","(a) King: Why aren’t we able to catch the deer?\nCharioteer: I have been holding the horses back.\n(b) Salim Ali: Are you joining me for the trekking tomorrow?\nOmar: I shall definitely accompany you.","The King asked why they weren’t able to catch the deer. The charioteer replied that he had been holding the horses back.|Salim Ali asked Omar if he was joining him for the trekking the next day. Omar replied that he would definitely accompany him.",1],
+[4,"Question Framing","Frame 3 wh-questions and 1 yes/no question.","While the field study of birds is a peaceful occupation, it is not without hazards. In elephant jungles in South India, I have found myself in disturbing situations.","How does the narrator describe the field study of birds? Where has he found himself in disturbing situations? What is not without hazards? Is the field study of birds entirely without hazards?",1],
+[5,"Editing","Correct the word before each letter.","When I was a student with (a) Moscow, I happen (b) to live alongside a Polish women (c). She had bushy eyebrwos (d) and a face coarse (e). Her vigour horified (f) me.","at~in|happened|woman|eyebrows|coarse face|horrified"],
+[5,"Editing","Correct the word before each letter.","I writed (a) down the address and told an (b) French friend in (c) the phone. She protest (d). “You could do more better (e). I’m finish (f) my training.”","wrote|a|on|protested|better|finishing"],
+[5,"Editing","Correct the word before each letter.","Everything were (a) white. The boss had a (b) Alsace accent and a hat on (c) the colours of the flag. I knew I hadn’t make (d) it thorough (e) the first round.","was|an|in|made|through"],
+[5,"Phrasal Verbs","(carry on, look after, throw into, break down, make up for)","I (a) writing letters. Teresa (b) in tears. She began to (c) my socks and shirts, to (d) my help. Later she was (e) prison.","carried on|broke down|look after|make up for|thrown into"],
+[5,"Phrasal Verbs","(put across, turn up, make out, call for, give up)","Teresa (a) at the speaker’s room and (b) him to write a letter. He couldn’t (c) what she was trying to (d). She didn’t (e) her attempt.","turned up|called for~called on|make out|put across|give up"],
+[5,"Phrasal Verbs","(turn down, search for, give up, call on, make out)","Though her application was (a), she didn’t (b) her efforts. She continued to (c) a job. She (d) a cashier and could (e) that French citizenship was needed.","turned down|give up|search for|called on|make out"],
+[5,"Cloze","Use: or, at, and, when, with, to","I never left my door open (a) I knew her to be (b) home. I chanced (c) meet her on the staircase (d) in the yard. I saw her with bleary eyes (e) tousled hair.","when|at|to|or|and"],
+[5,"Cloze","Use: for, by, on, as, in, to, at","You impoverished our soil (a) making us grow peanuts (b) your people. You plundered our resources (c) enrich your country (d) our expense, and used my people (e) cannon fodder (f) your war.","by|for|to|at|as|in"],
+[5,"Conversation","Complete the conversation.","Friend: You advertised for a salesgirl, (a)?\nBoss: Yes.\nFriend: (b)?\nBoss: Yes, a lady turned up.\nFriend: (c)?\nBoss: She speaks French, not Alsatian.\nBoss: If I had selected her, (d).","hadn’t you|Did anyone turn up today|How is she|she couldn’t have managed local customers well",1],
+[5,"Reported Speech","Report each conversation.","(a) Teresa: Can you do me a favour?\nStudent: What do you want?\n(b) Boss: Do you speak Alsatian?\nNarrator: I speak French but I can’t speak this dialect.\n(c) Narrator: Did you get any part-time job?\nFriend: No. If you happen to know any, please inform me.","Teresa asked the student if he could do her a favour. The student asked her what she wanted.|The boss asked the narrator if she spoke Alsatian. She replied that she spoke French but couldn’t speak that dialect.|The narrator asked her friend if she had got any part-time job. The friend replied that she had not and requested her to inform her if she happened to know any.",1],
+[1,"Grammar","Add question tags.","(a) He looks tired, ___?\n(b) They couldn’t understand him, ___?\n(c) Let’s take care of him, ___?\n(d) The angel flew away, ___?\n(e) Don’t go near the coop, ___?","doesn’t he|could they|shall we|didn’t it|will you"],
+[2,"Grammar","Complete the conditionals.","(a) If Bablu works hard, he ___ (succeed).\n(b) If Srikanth had sight, he ___ (see) the board.\n(c) If the school had refused, he ___ (not study) science.\n(d) The more you practise, the ___ (good) you become.","will succeed|would see|would not have studied~wouldn’t have studied|better"],
+[3,"Grammar","Fill in suitably.","(a) Would you mind ___ (tell) me about your son?\n(b) You had better ___ (not argue) with the Mayor.\n(c) The old man is innocent, ___?\n(d) If people had believed him, he ___ (live) happily.","telling|not argue|isn’t he|would have lived"],
+[5,"Grammar","Fill in suitably.","(a) Teresa wanted a letter, ___?\n(b) Would you mind ___ (write) it for me?\n(c) If you lock the door, she ___ (not enter).\n(d) You had better ___ (apply) today.","didn’t she|writing|will not enter~won’t enter|apply"],
+[1,"Linkers","Combine using the linker.","(a) The light was weak. It was noon. (Even though)\n(b) The angel was old. He could not fly. (so … that)\n(c) Szpilman was weak. He played the piano. (Although)","Even though it was noon, the light was weak.|The angel was so old that he could not fly.|Although Szpilman was weak, he played the piano.",1],
+[3,"Linkers","Combine using the linker.","(a) The couple were sad. Their son was leaving. (because)\n(b) Hauchecorne explained. Nobody believed him. (but)\n(c) He saw a piece of string. He picked it up. (As soon as)","The couple were sad because their son was leaving.|Hauchecorne explained, but nobody believed him.|As soon as he saw a piece of string, he picked it up.",1],
+[5,"Linkers","Combine using the linker.","(a) She had qualifications. She was rejected. (In spite of)\n(b) Teresa was lonely. She invented Boles. (so)\n(c) She speaks French. She does not speak Alsatian. (although)","In spite of having qualifications, she was rejected.|Teresa was lonely, so she invented Boles.|Although she speaks French, she does not speak Alsatian.",1],
+[3,"Noun & Verb Phrase","Write: subject noun phrase / verb phrase.","(a) The stout woman boarded the old train.\n(b) An employee in a shop returned the pocketbook.","The stout woman / boarded the old train|An employee in a shop / returned the pocketbook",1],
+[4,"Noun & Verb Phrase","Write: subject noun phrase / verb phrase.","(a) A wild elephant can be an unnerving sight.\n(b) The two hermits soon appeared.","A wild elephant / can be an unnerving sight|The two hermits / soon appeared",1],
+[5,"Noun & Verb Phrase","Write: subject noun phrase / verb phrase.","(a) The boss with a German moustache welcomed me.\n(b) A tall and strong Polish woman lived next door.","The boss with a German moustache / welcomed me|A tall and strong Polish woman / lived next door",1],
+[1,"Vocabulary","Use: frail, stunning, abandoned, enormous","Szpilman, a (a) pianist, hid in an (b) building and played a (c) melody. Pelayo found a man with (d) wings.","frail|abandoned|stunning|enormous"],
+[2,"Vocabulary","Use: exorbitant, affordable, indifferent, humiliation","The price was (a), so he wanted to make (b) napkins. He had been an (c) student. His wife could not bear the (d).","exorbitant|affordable|indifferent|humiliation"],
+[3,"Vocabulary","Use: astounded, sacrifice, suspicion, dignity","The countryman was (a). Parents speak of their son’s (b). War strips people of (c). The (d) ruined his name.","astounded|sacrifice|dignity|suspicion"],
+[5,"Vocabulary","Use: tousled, fluent, plundered, bleary","She had (a) eyes and (b) hair. The narrator was (c) in French. “You have (d) our resources.”","bleary|tousled|fluent|plundered"],
+[1,"Question Framing","Frame four questions (literal, inferential, analytical, word meaning).","On 12 December, the officer came for the last time. He brought me a larger supply of bread than before and a warm eiderdown. He told me he was leaving Warsaw with his detachment, and I must on no account lose heart.","When did the officer come for the last time? Why did he bring more bread? What does this show about the officer? What does ‘lose heart’ mean?",1],
+[4,"Question Framing","Frame four questions.","I recall one hair-raising incident along the Himalayan trail from Almora to the Lipu Lekh Pass in 1945. Just at that moment a tiny bird got up to the top of a bush.","Where did the incident take place? What does ‘hair-raising’ mean? Why does the narrator remember it so well? What did the tiny bird do?",1],
+[1,"Reported Speech","Report each conversation.","(a) Villager: Why are so many people gathered outside your house?\nPelayo: An old man with wings has appeared in my courtyard.\n(b) Szpilman: How will I survive the street fighting?\nOfficer: It is obviously God’s plan for us to live.","The villager asked Pelayo why so many people were gathered outside his house. Pelayo replied that an old man with wings had appeared in his courtyard.|Szpilman asked how he would survive the street fighting. The officer replied that it was obviously God’s plan for them to live.",1],
+[3,"Reported Speech","Report each conversation.","(a) Mayor: You were seen this morning picking up the pocketbook.\nHauchecorne: Who said that he saw me?\n(b) Traveller: Do we think of our country when we give life to our children?\nPassenger: You are right.","The Mayor told Hauchecorne that he had been seen that morning picking up the pocketbook. Hauchecorne asked who had said that he had seen him.|The traveller asked if they thought of their country when they gave life to their children. The passenger agreed that he was right.",1],
+[4,"Reported Speech","Report each conversation.","(a) Omar: What’s your plan for tomorrow?\nSalim Ali: I’m planning to go trekking in the morning.\n(b) Priyamvada: Let’s sprinkle these trees.\nShakuntala: What a pretty notion!","Omar asked Salim Ali what his plan was for the next day. Salim Ali replied that he was planning to go trekking in the morning.|Priyamvada suggested that they should sprinkle those trees. Shakuntala exclaimed that it was a very pretty notion.",1],
+[5,"Reported Speech","Report each conversation.","(a) Student: Who is this Boles?\nTeresa: He is my young man.\n(b) Friend: Why are you applying for this post?\nNarrator: I have to eat.","The student asked Teresa who that Boles was. She replied that he was her young man.|The friend asked the narrator why she was applying for that post. The narrator replied that she had to eat.",1],
+[3,"Conversation","Complete the conversation.","V1: (a)?\nV2: No, I didn’t get the latest news.\nV1: Hauchecorne passed away yesterday.\nV2: He was accused of picking up the pocketbook, (b)?\nV2: If people had believed him, (c).\nV1: He had better (d).","Did you get the latest news|wasn’t he|he would have survived|have shared his sorrow with someone",1],
+[4,"Conversation","Complete the conversation.","Priyamvada: Who is over there?\nCharioteer: (a).\nPriyamvada: (b)?\nCharioteer: I am waiting for the king.\nPriyamvada: (c)?\nCharioteer: Yes, he has gone to the hermitage.\nPriyamvada: In that case, you had better (d).","I am King Dushyanta’s charioteer|What are you doing here|Has he gone to the hermitage|come with me",1],
+[5,"Conversation","Complete the conversation.","Narrator: (a)?\nTeresa: I want to beg a favour of you.\nNarrator: (b)?\nTeresa: No, I don’t expect money. I want you to write a letter.\nNarrator: You know how to read and write, (c)?\nNarrator: If I turn down your request, (d)?","What do you want|Do you expect money from me|don’t you|what will you do",1],
+[1,"Editing","Correct the word before each letter.","Pelayo find (a) an old man lying on (b) the mud. He had a enormous (c) wings. Neighbours was (d) sure he was a angel (e).","found|in|enormous|were|an angel"],
+[4,"Editing","Correct the word before each letter.","The huge dam and reservore (a) have submerged the lovely country. I found large a group (b) of Kadars and a european (c) male in crumple (d) shorts.","reservoir|a large group|European|crumpled"],
+[3,"Editing","Correct the word before each letter.","Rather than glorify (a) heroism, the story shows the moral ambigiuty (b) that war bring (c) to people. His characters struggles (d) with harsh realities.","glorifying|ambiguity|brings|struggle"],
+[2,"Editing","Correct the word before each letter.","After six months, I receive (a) an order allowing me to study science, but on (b) my own risk. despite (c) the lack of resources, I worked hard on (d) the help of an mentor (e).","received|at|Despite|with|a mentor"],
+[1,"Phrasal Verbs","(look after, take off, put up with, give up)","Elisenda could not (a) the noise. Pelayo did not want to (b) on the old man. They decided to (c) him. One day he (d) into the sky.","put up with|give up|look after|took off"],
+[2,"Phrasal Verbs","(figure out, make up one’s mind, turn out, go on)","Bablu had (a) to make napkins. He (b) with his experiments until he could (c) the material. It (d) to be pine wood pulp.","made up his mind|went on|figure out|turned out"],
+[5,"Phrasal Verbs","(come across, go through, set off, make up one’s mind)","While (a) the newspaper, she (b) an advertisement. She (c) to apply and (d) to meet the boss.","going through|came across|made up her mind|set off"],
+[4,"Phrasal Verbs","(put on, turn up, come along)","The European (a) khaki shorts and left his hut. A group of Kadars (b) at the bungalow. “Will you (c) with us?” asked Ali.","put on|turned up|come along"],
+[1,"Cloze","Use: with, to, of, in, on","The angel lay face down (a) the mud. The yard was full (b) crabs. People threw stones (c) him. He was covered (d) feathers and nobody listened (e) him.","in|of|on~to|with|to"],
+[3,"Cloze","Use: a, with, that, as, in","She felt certain (a) her explanations would not arouse even (b) shadow of sympathy. They were (c) the same plight (d) herself.","that|a|in|as"],
+[4,"Cloze","Use: in, by, and, to, that","With the richness (a) variety of birds (b) India, discoveries can be made (c) any birdwatcher. It is refreshing (d) find (e) the hobby is growing.","and|in|by|to|that"]
+];
+const $=id=>document.getElementById(id), saved={}, marks={};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,?!]/g,"").replace(/\s+/g," ").trim();
+for(const [id,i,label] of [["u",0,"All units"],["t",1,"All types"]]){
+ $(id).add(new Option(label,""));
+ [...new Set(Q.map(q=>q[i]))].forEach(v=>$(id).add(new Option(i?v:"Unit "+v,v)));
+ $(id).onchange=draw;
+}
+function score(){const m=Object.values(marks).flat();$("score").textContent=m.length?`Score: ${m.filter(Boolean).length} / ${m.length} checked blanks`:"Choose a unit or type, answer, then press Check."}
+function draw(){
+ $("list").textContent="";
+ Q.map((q,n)=>[q,n]).sort((a,b)=>a[0][0]-b[0][0]).forEach(([[u,t,ins,text,ans,open],n])=>{
+  if($("u").value&&$("u").value!=u||$("t").value&&$("t").value!=t)return;
+  const card=el("div","","card"), A=ans.split("|"), rows=[];
+  card.append(el("h2",`Unit ${u} · ${t}`),el("div",ins),el("pre",text));
+  A.forEach((a,i)=>{
+   const r=el("div","","row"), inp=el("input"), fb=el("div","","fb"), k=n+"-"+i;
+   inp.placeholder=A.length>1?`(${"abcdefgh"[i]})`:"Your answer";inp.setAttribute("aria-label",inp.placeholder);
+   inp.value=saved[k]||"";inp.oninput=()=>saved[k]=inp.value;
+   r.append(inp,fb);card.append(r);rows.push([inp,fb,a]);
+  });
+  const show=check=>{
+   const m=[];
+   rows.forEach(([inp,fb,a])=>{
+    const alts=a.split("~");
+    if(check&&!open){const ok=alts.some(x=>norm(x)===norm(inp.value));m.push(ok);fb.textContent=ok?"✓ Correct":"✗ Answer: "+alts.join(" / ");fb.className="fb "+(ok?"y":"n")}
+    else{fb.textContent=(open?"Model answer: ":"Answer: ")+alts.join(" / ");fb.className="fb"}
+   });
+   if(m.length){marks[n]=m;score()}
+  };
+  const c=el("button",open?"Compare with model answer":"Check");c.onclick=()=>show(true);
+  card.append(c);
+  if(!open){const s=el("button","Show answers");s.onclick=()=>show(false);card.append(s)}
+  $("list").append(card);
+ });
+ score();
+}
+const types=[...new Set(Q.map(q=>q[1]))];
+$("types").textContent=types.join(", ")+".";
+$("count").textContent=`${Q.length} question sets · ${Q.reduce((n,q)=>n+q[4].split("|").length,0)} answer boxes · ${types.length} question types`;
+const view=app=>{$("intro").hidden=app;document.querySelector("main").hidden=!app;scrollTo(0,0)};
+$("open").onclick=()=>view(true);$("back").onclick=()=>view(false);
+draw();
+</script></body></html>
